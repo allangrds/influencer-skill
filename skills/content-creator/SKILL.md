@@ -105,8 +105,9 @@ paths before handing them to a subagent.
      `STRUCTURES.md`, `content/<NNN>-<slug>/RESEARCH.md`, and
      `content/<NNN>-<slug>/RESEARCH_SOURCE.md`.
    - Use as the base template:
-     - `templates/page-video.html` for `youtube`,
-       `tiktok`, and `instagram` when its format is `reel`.
+     - `templates/page-youtube.html` for `youtube` (recording cards with separate
+       take, spoken lines, and editing fields; see its HTML contract).
+     - `templates/page-video.html` for `tiktok` and `instagram` when its format is `reel`.
      - `templates/page-instagram-post.html` when
        `instagram`'s format is `post`.
      - `templates/page-instagram-carousel.html` when
@@ -116,11 +117,11 @@ paths before handing them to a subagent.
    - **For `youtube`, `tiktok`, and `instagram` reels — the Video Script must be a
      shot-by-shot recording script, not narration.** Keep the macro beats from
      `STRUCTURES.md` (Hook/Intro/Development/Conclusion, etc.) as section headers, but
-     within each beat interleave the spoken lines with bracketed production cues for
+     within each beat interleave the spoken lines with production cues for
      every camera take/framing, cut, b-roll/image insert, on-screen text, and
      sound/music moment — placed exactly where it happens, not summarized afterward.
      Never leave a whole beat as an undifferentiated paragraph of speech with no visual
-     or sound direction. For example:
+     or sound direction. For TikTok and Instagram reels, use bracketed cues, for example:
      ```
      [take de câmera, olhando direto pra lente]
      Ninguém tá cobrando de fora — você que não se dá por satisfeito.
@@ -131,6 +132,25 @@ paths before handing them to a subagent.
      [volta pro rosto]
      Christopher Ash chama isso de esquecer que você é pó.
      ```
+     **YouTube's default presentation:** use the self-contained CSS and controls in
+     `templates/page-youtube.html`. Keep the macro beats, then create a numbered
+     `.shot` card for each take/insert or change of camera, action, or voice delivery.
+     Each card separates **Take — o que gravar** (camera, action, delivery),
+     **Minha fala — em câmera / voz sobre imagem** (exact spoken text only, in
+     `.speech-text`), and **Edição — pós-produção** (cuts, overlays, citations,
+     sound, music, timing). Never put production instructions inside spoken text.
+     Split combined directions into their respective fields; specify whether a timed
+     cue happens before, during, or after a line. Mark existing footage and silent
+     takes explicitly, without inventing a transcript. Keep silent takes outside
+     `.speech-text` and give their cards `.no-new-speech`.
+     Put source boxes in closed `<details class="source-ref">` next to the line
+     they support, after `.speech-text` in the same speech cell. Preserve complete
+     excerpts and linked references. Use closed source details in the caption too.
+     Keep planning notes separate, the mobile stacking layout, and the two accessible
+     viewing buttons **Roteiro completo / Somente falas**. The latter hides production,
+     sources, silent takes, preparation and caption; the complete mode restores them.
+     Translate labels and controls when the brand uses another language. Count duration
+     from `.speech-text` only, adding existing footage, pauses, and silent inserts.
      Then add the **Caption & Hashtags** block (hashtags always; @mentions whenever the
      script names a specific person or brand).
    - **For `instagram` posts:** fill in a **Visual Concept** section describing the
@@ -222,6 +242,11 @@ script for topic 001", "make the Instagram caption punchier"):
   need to resolve the number or slug) and edit it yourself in the current
   conversation. Do not re-run research and do not touch other networks' files —
   each network's page is self-contained, so there's nothing else to reload.
+- For `youtube`, preserve the separate take / speech / editing cards from
+  `templates/page-youtube.html`. When revising a legacy page with mixed bracketed
+  cues, migrate it to that presentation while preserving its spoken lines and source
+  associations unless the user also requested content changes. Keep the source
+  details, full/speech viewing modes, and preparation/description sections working.
 - For `instagram`, first read the `<!-- instagram-format: ... -->` comment near the top
   of the file to know its current format. If the request implies switching format
   entirely (e.g. "turn this into a carousel", "make it a regular post instead"), don't

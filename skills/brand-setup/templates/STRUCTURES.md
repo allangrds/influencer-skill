@@ -10,6 +10,9 @@ the sections for networks that aren't in use).
   structure narrative/pacing only (e.g. hook, intro, development, conclusion) —
   content-creator always renders it as a shot-by-shot breakdown (camera/cuts/b-roll/
   sound) on top of this structure, so there's no need to describe shot-level detail here.
+  YouTube uses separate take / spoken lines / editing cards, collapsible adjacent
+  sources, and full-script / speech-only views. This presentation is provided by
+  content-creator's YouTube template; keep the structure below about narrative beats.
 - For "article": describe only the article body structure (no video script, no hashtags).
 -->
 
